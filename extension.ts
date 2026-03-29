@@ -34,7 +34,7 @@ const absoluteLineNumberGutter = gutter({
     const charLength = linesCharLength(view.state);
     const absoluteLineNo = new Marker(lineNo.toString().padStart(charLength, " "));
     const cursorLine = view.state.doc.lineAt(
-      view.state.selection.asSingle().ranges[0].to
+      view.state.selection.asSingle().ranges[0].head
     ).number;
 
     if (lineNo === cursorLine) {
@@ -56,15 +56,15 @@ function relativeLineNumbers(lineNo: number, state: EditorState) {
     return blank;
   }
   const cursorLine = state.doc.lineAt(
-    state.selection.asSingle().ranges[0].to
+    state.selection.asSingle().ranges[0].head
   ).number;
   
 
   const start = Math.min( state.doc.line(lineNo).from, 
-                          state.selection.asSingle().ranges[0].to)
+                          state.selection.asSingle().ranges[0].head)
 
   const stop = Math.max( state.doc.line(lineNo).from, 
-                          state.selection.asSingle().ranges[0].to)
+                          state.selection.asSingle().ranges[0].head)
 
   const folds = foldedRanges(state)
   let foldedCount = 0
